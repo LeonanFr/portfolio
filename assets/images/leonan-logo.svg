@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <symbol id="leonan-mark" viewBox="0 0 32 32">
+      <style>
+        .lf-frame {
+          fill: none;
+          stroke: var(--line-strong, rgba(236, 234, 228, 0.26));
+          stroke-width: 1.35;
+          stroke-dasharray: 118;
+          stroke-dashoffset: 118;
+          animation: lfFrameDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .lf-stroke {
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2.4;
+          stroke-linecap: butt;
+          stroke-linejoin: miter;
+        }
+        .lf-l {
+          stroke-dasharray: 23;
+          stroke-dashoffset: 23;
+          animation: lfStrokeDraw 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+        }
+        .lf-f-stem {
+          stroke-dasharray: 23;
+          stroke-dashoffset: 23;
+          animation: lfStrokeDraw 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+        }
+        .lf-f-bar {
+          stroke-dasharray: 6;
+          stroke-dashoffset: 6;
+          animation: lfStrokeDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.64s forwards;
+        }
+        .lf-node {
+          fill: var(--accent, #E87A3E);
+          opacity: 0;
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: lfNodePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+        }
+        .lf-wave {
+          fill: none;
+          stroke: var(--accent, #E87A3E);
+          stroke-width: 1.25;
+          opacity: 0;
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: lfSignalWave 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+        }
+        @keyframes lfFrameDraw {
+          to { stroke-dashoffset: 0; }
+        }
+        @keyframes lfStrokeDraw {
+          to { stroke-dashoffset: 0; }
+        }
+        @keyframes lfNodePop {
+          from { opacity: 0; transform: scale(0.3); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes lfSignalWave {
+          0% { opacity: 0.85; transform: scale(0.65); }
+          100% { opacity: 0; transform: scale(3.1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .lf-frame,
+          .lf-l,
+          .lf-f-stem,
+          .lf-f-bar {
+            stroke-dashoffset: 0;
+            animation: none;
+          }
+          .lf-node {
+            opacity: 1;
+            transform: scale(1);
+            animation: none;
+          }
+          .lf-wave {
+            display: none;
+            animation: none;
+          }
+        }
+      </style>
+      <rect class="lf-frame" x="1.5" y="1.5" width="29" height="29" rx="5" />
+      <path class="lf-stroke lf-l" d="M8.8 7.6V23.2H14.8" />
+      <path class="lf-stroke lf-f-stem" d="M18 24.4V8.8H24.4" />
+      <path class="lf-stroke lf-f-bar" d="M18 15.6H23" />
+      <circle class="lf-wave" cx="22.6" cy="23.2" r="2.2" />
+      <circle class="lf-node" cx="22.6" cy="23.2" r="1.95" />
+    </symbol>
+  </defs>
+  <use href="#leonan-mark" style="color: #ECEAE4;" />
+</svg>

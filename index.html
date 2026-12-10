@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leonan Freitas — Software Engineer</title>
+    <meta
+      name="description"
+      content="Engenheiro de Software e Mestrando em Ciência da Computação. Sistemas distribuídos, desenvolvimento nativo e Interação Humano-Computador."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+    <noscript>
+      <style>
+        .intro-overlay {
+          display: none !important;
+        }
+        .hero-title {
+          transform: none !important;
+          opacity: 1 !important;
+        }
+        .reveal-item {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div class="intro-overlay" id="intro-overlay" aria-hidden="true" hidden>
+      <div class="intro-stage">
+        <svg
+          class="intro-logo"
+          id="intro-logo"
+          width="92"
+          height="92"
+          viewBox="0 0 32 32"
+          focusable="false"
+        >
+          <use href="./assets/images/leonan-logo.svg#leonan-mark"></use>
+        </svg>
+      </div>
+    </div>
+
+    <div class="signal-trace-layer" id="signal-trace-layer" aria-hidden="true">
+      <svg
+        class="signal-trace-svg"
+        id="signal-trace-svg"
+        preserveAspectRatio="none"
+      >
+        <path class="signal-track-base" id="signal-track-base" d="" />
+        <path class="signal-track-active" id="signal-track-active" d="" />
+        <g class="signal-nodes-group" id="signal-nodes-group"></g>
+      </svg>
+    </div>
+
+    <header class="site-header">
+      <div class="route-signal" id="route-signal" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <a
+          href=""
+          class="brand"
+          id="brand-link"
+          aria-label="Leonan Freitas — Início"
+        >
+          <svg
+            class="brand-logo"
+            id="header-brand-logo"
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <use href="./assets/images/leonan-logo.svg#leonan-mark"></use>
+          </svg>
+          <span class="brand-text">Leonan Freitas</span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
+          <a href="#work" data-nav-target="work" data-i18n="nav.work"
+            >Projetos</a
+          >
+          <a href="#method" data-nav-target="method" data-i18n="nav.method"
+            >Método</a
+          >
+          <a href="#about" data-nav-target="about" data-i18n="nav.about"
+            >Sobre</a
+          >
+        </nav>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="control-btn"
+            aria-label="Alternar idioma"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="control-btn"
+            aria-pressed="false"
+            aria-label="Alternar tema"
+          >
+            <span id="theme-label" data-i18n="theme.light">Papel</span>
+          </button>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="control-btn mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            data-i18n="nav.menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <nav
+        class="mobile-nav"
+        id="mobile-nav"
+        aria-label="Navegação mobile"
+        hidden
+      >
+        <div class="container mobile-nav-inner">
+          <a href="#work" data-nav-target="work" data-i18n="nav.work"
+            >Projetos</a
+          >
+          <a href="#method" data-nav-target="method" data-i18n="nav.method"
+            >Método</a
+          >
+          <a href="#about" data-nav-target="about" data-i18n="nav.about"
+            >Sobre</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <noscript>
+        <div class="container noscript-banner">
+          <p class="mono-label">
+            JavaScript desativado — visualização estática ativa. Os projetos
+            permanecem acessíveis abaixo.
+          </p>
+        </div>
+      </noscript>
+
+      <div id="home-view" class="route-view">
+        <section class="hero-section" data-signal-anchor="hero">
+          <div class="container hero-grid">
+            <div class="hero-editorial">
+              <p class="eyebrow" data-i18n="hero.eyebrow">
+                ENGENHARIA DE SOFTWARE · SISTEMAS · INTERAÇÃO
+              </p>
+              <h1 class="hero-title-wrap">
+                <span class="hero-title is-revealed" id="hero-title"
+                  >Leonan Freitas</span
+                >
+              </h1>
+              <p class="hero-role" data-i18n="hero.role">
+                Engenheiro de Software · Mestrando em Ciência da Computação
+              </p>
+
+              <figure class="hero-portrait is-fallback" id="hero-portrait">
+                <div class="portrait-viewport">
+                  <img
+                    id="hero-portrait-img"
+                    src="./assets/images/leonan.jpg"
+                    alt="Retrato de Leonan Freitas"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <div class="portrait-placeholder" aria-hidden="true">
+                    <svg
+                      class="portrait-grid-svg"
+                      viewBox="0 0 320 180"
+                      fill="none"
+                    >
+                      <line x1="0" y1="45" x2="320" y2="45" />
+                      <line x1="0" y1="90" x2="320" y2="90" />
+                      <line x1="0" y1="135" x2="320" y2="135" />
+                      <line x1="80" y1="0" x2="80" y2="180" />
+                      <line x1="160" y1="0" x2="160" y2="180" />
+                      <line x1="240" y1="0" x2="240" y2="180" />
+                      <rect
+                        x="132"
+                        y="62"
+                        width="56"
+                        height="56"
+                        rx="8"
+                        class="placeholder-box"
+                      />
+                      <path
+                        d="M147.4 75.3V102.6H157.9"
+                        class="placeholder-monogram"
+                      />
+                      <path
+                        d="M163.5 104.7V77.4H174.7"
+                        class="placeholder-monogram"
+                      />
+                      <path
+                        d="M163.5 89.3H172.3"
+                        class="placeholder-monogram"
+                      />
+                      <circle
+                        cx="171.6"
+                        cy="102.6"
+                        r="3.4"
+                        class="placeholder-dot"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </figure>
+
+              <p class="hero-statement" data-i18n="hero.statement">
+                Construo software atento às duas pontas: o que acontece dentro
+                do sistema e o que a pessoa consegue fazer com ele.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#work" class="btn-primary">
+                  <span class="mono-index">[01]</span>
+                  <span data-i18n="hero.cta">Ver projetos</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  href="https://github.com/LeonanFr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ghost"
+                >
+                  <span>GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href="https://leonan-freitas.onrender.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ghost"
+                >
+                  <span data-i18n="hero.writing">Escrita</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-visual" id="hero-visual">
+              <svg
+                class="computational-object-svg"
+                id="computational-object-svg"
+                viewBox="0 0 560 500"
+                fill="none"
+                role="region"
+                aria-label="Constelação interativa de projetos"
+              ></svg>
+
+              <aside
+                class="schematic-preview"
+                id="schematic-preview-card"
+                role="region"
+                aria-label="Prévia do projeto selecionado"
+                hidden
+              >
+                <div class="sp-header">
+                  <div class="sp-meta">
+                    <span class="mono-index" id="sp-index"></span>
+                    <span class="sp-sep" aria-hidden="true">·</span>
+                    <span class="sp-status" id="sp-status"></span>
+                  </div>
+                  <button
+                    type="button"
+                    class="sp-close-btn"
+                    id="sp-close-btn"
+                    aria-label="Fechar prévia"
+                  >
+                    ×
+                  </button>
+                </div>
+                <h3 class="sp-title" id="sp-title"></h3>
+                <p class="sp-subtitle" id="sp-subtitle"></p>
+                <div class="sp-footer">
+                  <span class="sp-tech" id="sp-tech"></span>
+                  <a class="sp-link" id="sp-link" href="#work"></a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" class="section-block" data-signal-anchor="work">
+          <div class="container">
+            <div class="section-header reveal-item">
+              <div>
+                <span class="mono-index">[02]</span>
+                <h2 class="section-title" data-i18n="work.title">
+                  Projetos Selecionados
+                </h2>
+              </div>
+              <div
+                class="filter-bar"
+                id="project-filters"
+                role="group"
+                aria-label="Filtrar projetos por área"
+              ></div>
+            </div>
+
+            <div class="projects-list" id="projects-container"></div>
+          </div>
+        </section>
+
+        <section id="method" class="section-block" data-signal-anchor="method">
+          <div class="container">
+            <div class="section-header reveal-item">
+              <div>
+                <span class="mono-index">[03]</span>
+                <h2 class="section-title" data-i18n="method.title">
+                  Como penso e construo software
+                </h2>
+              </div>
+            </div>
+
+            <div class="method-grid">
+              <article class="method-card reveal-item">
+                <span class="mono-label" data-i18n="method.m1.index"
+                  >01 / PROJETO</span
+                >
+                <h3 data-i18n="method.m1.title">
+                  Entender o problema antes da solução
+                </h3>
+                <p data-i18n="method.m1.desc">
+                  Identifico restrições, riscos e condições de uso antes de
+                  definir arquitetura ou tecnologia.
+                </p>
+              </article>
+
+              <article class="method-card reveal-item">
+                <span class="mono-label" data-i18n="method.m2.index"
+                  >02 / ARQUITETURA</span
+                >
+                <h3 data-i18n="method.m2.title">
+                  Separar responsabilidades, controlar a execução
+                </h3>
+                <p data-i18n="method.m2.desc">
+                  Organizo interface, regras e processamento para tratar
+                  concorrência, comunicação e falhas de forma explícita.
+                </p>
+              </article>
+
+              <article class="method-card reveal-item">
+                <span class="mono-label" data-i18n="method.m3.index"
+                  >03 / INTERAÇÃO</span
+                >
+                <h3 data-i18n="method.m3.title">
+                  A interface faz parte do sistema
+                </h3>
+                <p data-i18n="method.m3.desc">
+                  A interação deve tornar o comportamento compreensível,
+                  oferecer retorno no momento certo e manter a pessoa no
+                  controle.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="about"
+          class="section-block section-last"
+          data-signal-anchor="about"
+        >
+          <div class="container about-grid reveal-item">
+            <div>
+              <span class="mono-index">[04]</span>
+              <h2 class="section-title" data-i18n="about.title">Sobre</h2>
+            </div>
+
+            <div class="about-content">
+              <p class="about-lead" data-i18n="about.p1">
+                Sou Engenheiro de Software e mestrando em Ciência da Computação.
+                Trabalho entre sistemas distribuídos, desenvolvimento nativo e
+                Interação Humano-Computador.
+              </p>
+              <p class="about-secondary" data-i18n="about.p2">
+                Também escrevo ficção e poesia. Essa prática alimenta meu
+                interesse por linguagem, estrutura e ferramentas que apoiam o
+                processo criativo sem substituí-lo.
+              </p>
+
+              <div class="about-links" id="about-links"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="project-detail-view" class="route-view" hidden></div>
+    </main>
+
+    <footer class="site-footer" data-signal-anchor="footer">
+      <div class="container footer-inner">
+        <div class="footer-logo">
+          <svg
+            class="footer-logo-svg"
+            id="footer-logo-svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            focusable="false"
+          >
+            <use href="./assets/images/leonan-logo.svg#leonan-mark"></use>
+          </svg>
+          <span class="mono-label"> · 2026</span>
+        </div>
+        <span class="mono-label" data-i18n="footer.note"
+          >Construído com HTML · CSS · JavaScript</span
+        >
+      </div>
+    </footer>
+
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>
