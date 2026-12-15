@@ -331,6 +331,7 @@ export function initSchematic({ onSelectProject, onLayoutChange } = {}) {
   let activeProjectId = null;
   let pinnedProjectId = null;
   let closeTimer = null;
+  let suppressFocusOpen = false;
   let pointerTargetX = 0;
   let pointerTargetY = 0;
   let pointerX = 0;
@@ -536,6 +537,10 @@ export function initSchematic({ onSelectProject, onLayoutChange } = {}) {
     });
 
     nv.el.addEventListener("focus", () => {
+      if (suppressFocusOpen) {
+        suppressFocusOpen = false;
+        return;
+      }
       openPreview(pid);
     });
 
@@ -632,10 +637,12 @@ export function initSchematic({ onSelectProject, onLayoutChange } = {}) {
     }
   });
 
-  spCloseBtn?.addEventListener("click", () => {
+  spCloseBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
     const returnId = activeProjectId;
     closePreview({ force: true });
     if (returnId) {
+      suppressFocusOpen = true;
       nodeVisuals.find((n) => n.projectId === returnId)?.el.focus();
     }
   });
@@ -652,6 +659,7 @@ export function initSchematic({ onSelectProject, onLayoutChange } = {}) {
     const returnId = activeProjectId;
     closePreview({ force: true });
     if (returnId && previewCard.contains(document.activeElement)) {
+      suppressFocusOpen = true;
       nodeVisuals.find((n) => n.projectId === returnId)?.el.focus();
     }
   });
